@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <title>Calendar Booking Time Slots - Complete Step-by-Step Tutorial</title>
+  <style>
+    body { background: #fdf2f8; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;}
+    .container { display: flex; gap: 30px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); flex-wrap: wrap;}
+    
+    .grid { display: grid; grid-template-columns: repeat(7, 40px); gap: 5px; text-align: center; }
+    .grid-headers { display: grid; grid-template-columns: repeat(7, 40px); gap: 5px; text-align: center; font-size: 0.8rem; color: #9ca3af; margin-bottom: 10px; font-weight: bold;}
+    .day { height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; transition: background 0.2s;}
+    .day:hover { background: #fce7f3; }
+    .day.active { background: #db2777; color: white; }
+    
+    .panel { width: 200px; }
+    h3 { margin-top: 0; color: #1f2937; margin-bottom: 10px;}
+    .instruction { color: #6b7280; font-size: 0.9rem; margin-bottom: 20px; max-width: 300px; line-height: 1.5; }
+    .slots { display: flex; flex-direction: column; gap: 10px; }
+    .btn { padding: 15px; border: 1px solid #db2777; background: transparent; color: #db2777; flex-grow: 1; border-radius: 8px; font-weight: bold; cursor: pointer; display: none; animation: slideIn 0.3s forwards;}
+    .btn:hover { background: #db2777; color: white;}
+    
+    @keyframes slideIn { from { opacity: 0; transform: translateX(20px);} to{ opacity: 1; transform: translateX(0);} }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Calendar Booking Time Slots - Complete Step-by-Step Tutorial">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/js-calendar-booking.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Calendar Booking Time Slots - Complete Step-by-Step Tutorial">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/js-calendar-booking.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Calendar Booking Time Slots - Complete Step-by-Step Tutorial" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Calendar Booking Time Slots - Complete Step-by-Step Tutorial</h1>
+  </div>
+  <div class="cc-actions">
+    <a href=" https://codescompiler.com/blog/js-calendar-booking" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="js-calendar-booking.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+  <div class="container">
+    <div>
+      <h3>Select Date</h3>
+      <p class="instruction">
+        Please click on any available date to view the open time slots. Then, select a time to confirm your appointment.
+      </p>
+      <div class="grid-headers">
+        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+      </div>
+      <div class="grid" id="grid">
+        <!-- Calendar populated by JS -->
+      </div>
+    </div>
+    
+    <div class="panel">
+      <h3 id="panelTitle">Select Time</h3>
+      <div class="slots" id="slots">
+        <p style="color: #9ca3af; font-size: 0.9rem; margin-top: 20px;">No date selected.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate full calendar
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '<div style="grid-column: span 3"></div>'; // Start on Wednesday
+    for(let i = 1; i <= 30; i++) {
+        grid.innerHTML += `<div class="day" onclick="pick(this)">${i}</div>`;
+    }
+
+    const times = ["09:00 AM", "10:30 AM", "01:00 PM", "04:15 PM"];
+    const slots = document.getElementById('slots');
+    
+    function pick(el) {
+      document.querySelectorAll('.day').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('panelTitle').innerText = `April ${el.innerText}`;
+      
+      slots.innerHTML = '';
+      times.forEach((t, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.innerText = t;
+        btn.style.display = 'block';
+        btn.style.animationDelay = (i * 0.1) + 's';
+        btn.onclick = () => alert("Successfully booked for April " + el.innerText + " at " + t + "!");
+        slots.appendChild(btn);
+      });
+    }
+  </script>
+
+
+</body></html>
